@@ -102,11 +102,9 @@ This project supports:
 
 ## Author
 
-**Student Name:** [Enter Your Name]  
+**Student Name:** [SEMION CONTEH]  
 **Course:** PROG101  
 **Institution:** Limkokwing University of Creative Technology, Sierra Leone  
 **Project Title:** Agricultural Support System
 
-## License
 
-This project is developed for educational purposes as part of the PROG101 assignment.
