@@ -1,0 +1,232 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="Agricultural_Support_System"/>
+        <attribute name="authors" value="PROG101 Student"/>
+        <attribute name="about" value="PROG101 Agricultural Support System"/>
+        <attribute name="saved" value="2026-12-07 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="farmerName" type="String" array="False" size=""/>
+            <declare name="community" type="String" array="False" size=""/>
+            <declare name="farmLocation" type="String" array="False" size=""/>
+            <declare name="cropName" type="String" array="False" size=""/>
+            <declare name="activity" type="String" array="False" size=""/>
+            <declare name="activityDate" type="String" array="False" size=""/>
+            <declare name="harvestDate" type="String" array="False" size=""/>
+            <declare name="harvestUnit" type="String" array="False" size=""/>
+            <declare name="farmSize" type="Real" array="False" size=""/>
+            <declare name="harvestQuantity" type="Real" array="False" size=""/>
+            <declare name="choice" type="Integer" array="False" size=""/>
+            <declare name="cropChoice" type="Integer" array="False" size=""/>
+            <declare name="registered" type="Boolean" array="False" size=""/>
+            <declare name="activitySaved" type="Boolean" array="False" size=""/>
+            <declare name="harvestSaved" type="Boolean" array="False" size=""/>
+            <declare name="running" type="Boolean" array="False" size=""/>
+            <assign variable="farmerName" expression="&quot;&quot;"/>
+            <assign variable="community" expression="&quot;&quot;"/>
+            <assign variable="farmLocation" expression="&quot;&quot;"/>
+            <assign variable="cropName" expression="&quot;&quot;"/>
+            <assign variable="activity" expression="&quot;&quot;"/>
+            <assign variable="activityDate" expression="&quot;&quot;"/>
+            <assign variable="harvestDate" expression="&quot;&quot;"/>
+            <assign variable="harvestUnit" expression="&quot;&quot;"/>
+            <assign variable="farmSize" expression="0"/>
+            <assign variable="harvestQuantity" expression="0"/>
+            <assign variable="choice" expression="0"/>
+            <assign variable="cropChoice" expression="0"/>
+            <assign variable="registered" expression="false"/>
+            <assign variable="activitySaved" expression="false"/>
+            <assign variable="harvestSaved" expression="false"/>
+            <assign variable="running" expression="true"/>
+            <output expression="&quot;AGRICULTURAL SUPPORT SYSTEM&quot;" newline="True"/>
+            <output expression="&quot;Welcome to the Farmer Support System&quot;" newline="True"/>
+            <while expression="running == true">
+                <output expression="&quot;1. Register Farmer&quot;" newline="True"/>
+                <output expression="&quot;2. View Crop Information&quot;" newline="True"/>
+                <output expression="&quot;3. Record Farm Activity&quot;" newline="True"/>
+                <output expression="&quot;4. Record Harvest&quot;" newline="True"/>
+                <output expression="&quot;5. View Farm Records&quot;" newline="True"/>
+                <output expression="&quot;6. Exit&quot;" newline="True"/>
+                <output expression="&quot;Enter a menu number from 1 to 6:&quot;" newline="True"/>
+                <input variable="choice"/>
+                <if expression="choice == 1">
+                    <then>
+                        <output expression="&quot;Enter farmer name:&quot;" newline="True"/>
+                        <input variable="farmerName"/>
+                        <output expression="&quot;Enter community:&quot;" newline="True"/>
+                        <input variable="community"/>
+                        <output expression="&quot;Enter farm location:&quot;" newline="True"/>
+                        <input variable="farmLocation"/>
+                        <output expression="&quot;Enter farm size in hectares:&quot;" newline="True"/>
+                        <input variable="farmSize"/>
+                        <if expression="farmerName != &quot;&quot; &amp;&amp; community != &quot;&quot; &amp;&amp; farmLocation != &quot;&quot; &amp;&amp; farmSize &gt; 0">
+                            <then>
+                                <assign variable="registered" expression="true"/>
+                                <output expression="&quot;Registration successful.&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;Invalid or incomplete information.&quot;" newline="True"/>
+                                <output expression="&quot;Please select registration &amp;&amp; try again.&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else>
+                        <if expression="choice == 2">
+                            <then>
+                                <output expression="&quot;Select a crop:&quot;" newline="True"/>
+                                <output expression="&quot;1. Rice&quot;" newline="True"/>
+                                <output expression="&quot;2. Cassava&quot;" newline="True"/>
+                                <output expression="&quot;3. Maize&quot;" newline="True"/>
+                                <output expression="&quot;4. Groundnut&quot;" newline="True"/>
+                                <input variable="cropChoice"/>
+                                <if expression="cropChoice == 1">
+                                    <then>
+                                        <output expression="&quot;Rice: Cereal crop.&quot;" newline="True"/>
+                                        <output expression="&quot;Follow locally recommended rice practices.&quot;" newline="True"/>
+                                        <output expression="&quot;Crop information displayed successfully.&quot;" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <if expression="cropChoice == 2">
+                                            <then>
+                                                <output expression="&quot;Cassava: Root crop.&quot;" newline="True"/>
+                                                <output expression="&quot;Use healthy planting materials.&quot;" newline="True"/>
+                                                <output expression="&quot;Crop information displayed successfully.&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <if expression="cropChoice == 3">
+                                                    <then>
+                                                        <output expression="&quot;Maize: Cereal crop.&quot;" newline="True"/>
+                                                        <output expression="&quot;Use locally recommended maize practices.&quot;" newline="True"/>
+                                                        <output expression="&quot;Crop information displayed successfully.&quot;" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <if expression="cropChoice == 4">
+                                                            <then>
+                                                                <output expression="&quot;Groundnut: Legume crop.&quot;" newline="True"/>
+                                                                <output expression="&quot;Use suitable seed &amp;&amp; good field management.&quot;" newline="True"/>
+                                                                <output expression="&quot;Crop information displayed successfully.&quot;" newline="True"/>
+                                                            </then>
+                                                            <else>
+                                                                <output expression="&quot;Crop not found. Select a listed crop.&quot;" newline="True"/>
+                                                            </else>
+                                                        </if>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </then>
+                            <else>
+                                <if expression="choice == 3">
+                                    <then>
+                                        <output expression="&quot;Enter crop name:&quot;" newline="True"/>
+                                        <input variable="cropName"/>
+                                        <output expression="&quot;Enter farm activity:&quot;" newline="True"/>
+                                        <input variable="activity"/>
+                                        <output expression="&quot;Enter activity date:&quot;" newline="True"/>
+                                        <input variable="activityDate"/>
+                                        <if expression="cropName != &quot;&quot; &amp;&amp; activity != &quot;&quot; &amp;&amp; activityDate != &quot;&quot;">
+                                            <then>
+                                                <assign variable="activitySaved" expression="true"/>
+                                                <output expression="&quot;Farm activity recorded successfully.&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <output expression="&quot;Missing information. Activity not recorded.&quot;" newline="True"/>
+                                            </else>
+                                        </if>
+                                    </then>
+                                    <else>
+                                        <if expression="choice == 4">
+                                            <then>
+                                                <output expression="&quot;Enter crop name:&quot;" newline="True"/>
+                                                <input variable="cropName"/>
+                                                <output expression="&quot;Enter harvest date:&quot;" newline="True"/>
+                                                <input variable="harvestDate"/>
+                                                <output expression="&quot;Enter harvest quantity:&quot;" newline="True"/>
+                                                <input variable="harvestQuantity"/>
+                                                <output expression="&quot;Enter unit (kg or bags):&quot;" newline="True"/>
+                                                <input variable="harvestUnit"/>
+                                                <if expression="cropName != &quot;&quot; &amp;&amp; harvestDate != &quot;&quot; &amp;&amp; harvestQuantity &gt; 0 &amp;&amp; harvestUnit != &quot;&quot;">
+                                                    <then>
+                                                        <assign variable="harvestSaved" expression="true"/>
+                                                        <output expression="&quot;Harvest recorded successfully.&quot;" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <output expression="&quot;Invalid harvest information. Record not saved.&quot;" newline="True"/>
+                                                    </else>
+                                                </if>
+                                            </then>
+                                            <else>
+                                                <if expression="choice == 5">
+                                                    <then>
+                                                        <if expression="registered == true">
+                                                            <then>
+                                                                <output expression="&quot;Farmer name: &quot; &amp; farmerName" newline="True"/>
+                                                                <output expression="&quot;Community: &quot; &amp; community" newline="True"/>
+                                                                <output expression="&quot;Farm location: &quot; &amp; farmLocation" newline="True"/>
+                                                                <output expression="&quot;Farm size: &quot; &amp; farmSize" newline="True"/>
+                                                            </then>
+                                                            <else>
+                                                                <output expression="&quot;Farmer registration has not been completed.&quot;" newline="True"/>
+                                                            </else>
+                                                        </if>
+                                                        <if expression="activitySaved == true">
+                                                            <then>
+                                                                <output expression="&quot;Activity crop: &quot; &amp; cropName" newline="True"/>
+                                                                <output expression="&quot;Activity: &quot; &amp; activity" newline="True"/>
+                                                                <output expression="&quot;Activity date: &quot; &amp; activityDate" newline="True"/>
+                                                            </then>
+                                                            <else/>
+                                                        </if>
+                                                        <if expression="harvestSaved == true">
+                                                            <then>
+                                                                <output expression="&quot;Harvest crop: &quot; &amp; cropName" newline="True"/>
+                                                                <output expression="&quot;Harvest date: &quot; &amp; harvestDate" newline="True"/>
+                                                                <output expression="&quot;Harvest quantity: &quot; &amp; harvestQuantity" newline="True"/>
+                                                                <output expression="&quot;Harvest unit: &quot; &amp; harvestUnit" newline="True"/>
+                                                            </then>
+                                                            <else/>
+                                                        </if>
+                                                        <if expression="registered == false &amp;&amp; activitySaved == false &amp;&amp; harvestSaved == false">
+                                                            <then>
+                                                                <output expression="&quot;No farm records found.&quot;" newline="True"/>
+                                                            </then>
+                                                            <else/>
+                                                        </if>
+                                                        <output expression="&quot;View records completed successfully.&quot;" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <if expression="choice == 6">
+                                                            <then>
+                                                                <output expression="&quot;Thank you for using the system.&quot;" newline="True"/>
+                                                                <assign variable="running" expression="false"/>
+                                                            </then>
+                                                            <else>
+                                                                <output expression="&quot;Invalid menu choice. Enter a number from 1 to 6.&quot;" newline="True"/>
+                                                            </else>
+                                                        </if>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+                <if expression="running == true">
+                    <then>
+                        <output expression="&quot;Returning to the main menu...&quot;" newline="True"/>
+                        <output expression="&quot;&quot;" newline="True"/>
+                    </then>
+                    <else/>
+                </if>
+            </while>
+        </body>
+    </function>
+</flowgorithm>
